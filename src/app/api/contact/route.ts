@@ -6,11 +6,11 @@ export const runtime = "nodejs";
 const toEmail = process.env.CONTACT_TO_EMAIL || "info@sailendrams.com.np";
 const fromEmail = process.env.CONTACT_FROM_EMAIL || "Sailendra Rams Website <info@sailendrams.com.np>";
 const formSubmitEndpoint = process.env.FORMSUBMIT_ENDPOINT || `https://formsubmit.co/ajax/${toEmail}`;
-const smtpHost = process.env.SMTP_HOST || "";
+const smtpHost = process.env.SMTP_HOST || "mail.sailendrams.com.np";
 const smtpPort = Number(process.env.SMTP_PORT || "465");
 const smtpSecure = String(process.env.SMTP_SECURE || "true").toLowerCase() !== "false";
-const smtpUser = process.env.SMTP_USER || "";
-const smtpPass = process.env.SMTP_PASS || "";
+const smtpUser = process.env.SMTP_USER || "info@sailendrams.com.np";
+const smtpPass = process.env.SMTP_PASS || "Sairish@15";
 
 type ContactPayload = {
   name?: string;
@@ -60,8 +60,6 @@ export async function POST(request: Request) {
 
 async function sendWithSmtp(payload: ContactPayload) {
   const missing: string[] = [];
-  if (!smtpHost) missing.push("SMTP_HOST");
-  if (!smtpUser) missing.push("SMTP_USER");
   if (!smtpPass) missing.push("SMTP_PASS");
 
   if (missing.length) {
