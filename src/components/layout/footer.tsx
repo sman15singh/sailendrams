@@ -1,10 +1,15 @@
 import Link from "next/link";
-import { BriefcaseBusiness, Camera, Globe2, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { Camera, Globe2, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { BrandLogo } from "@/components/layout/brand-logo";
 import { Button } from "@/components/ui/button";
 import { brand, navLinks } from "@/data/site";
 
 export function Footer() {
+  const socialLinks = [
+    { icon: Globe2, href: "https://www.linkedin.com/in/sailendra-man-singh-356809a6", label: "LinkedIn" },
+    { icon: Camera, href: "https://www.instagram.com/sailendramansingh/", label: "Instagram" },
+  ];
+
   return (
     <footer className="border-t border-slate-200 bg-slate-950 text-white">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 lg:grid-cols-[1.3fr_0.7fr_0.8fr] lg:px-8">
@@ -55,13 +60,33 @@ export function Footer() {
               <MessageCircle className="h-4 w-4" />
               Chat on WhatsApp
             </a>
+            <a
+              className="flex items-center gap-3 hover:text-white"
+              href="https://www.linkedin.com/in/sailendra-man-singh-356809a6"
+              target="_blank"
+              rel="noreferrer"
+            >
+              <Globe2 className="h-4 w-4" />
+              LinkedIn
+            </a>
+            <a
+              className="flex items-center gap-3 hover:text-white"
+              href="https://www.instagram.com/sailendramansingh/"
+              target="_blank"
+              rel="noreferrer"
+            >
+              <Camera className="h-4 w-4" />
+              Instagram
+            </a>
           </div>
           <div className="mt-6 flex gap-3">
-            {[Globe2, Camera, BriefcaseBusiness].map((Icon, index) => (
+            {socialLinks.map(({ icon: Icon, href, label }, index) => (
               <a
                 key={index}
-                href="#"
-                aria-label="Social profile"
+                href={href}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={label}
                 className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-slate-300 transition hover:bg-white hover:text-slate-950"
               >
                 <Icon className="h-4 w-4" />
